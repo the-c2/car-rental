@@ -1,0 +1,38 @@
+:root {
+  /* Primary Brand Color */
+  --bentley-primary: #333333;
+  
+  /* Secondary & Accent Colors */
+  --bentley-silver: #999999;
+  --bentley-racing-green: #1A3B26;
+  
+  /* Semantic & UI States */
+  --bentley-success: #4C8C4A;
+  --bentley-warning: #B88C1D;
+  --bentley-error: #B03A2E;
+  --bentley-info: #3A5A77;
+  
+  /* Surface & Text */
+  --bentley-background: #F5F5F5;
+  --bentley-surface: #E5E5E5;
+  --bentley-text-primary: #222222;
+  --bentley-text-secondary: #666666;
+  --bentley-border: #CCCCCC;
+}
+
+body {
+  background-color: var(--bentley-background);
+  color: var(--bentley-text-primary);
+  font-family: 'ITC Blair Pro Bold', sans-serif; /* Primary Brand Font */
+}
+
+.header {
+  background-color: var(--bentley-primary);
+  color: #FFFFFF;
+  border-bottom: 1px solid var(--bentley-border);
+}
+
+.accent-element {
+  color: var(--bentley-racing-green);
+  font-weight: bold;
+}   
