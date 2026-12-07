@@ -367,6 +367,7 @@ footer span {
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
+
     <div class="section-title">
         <h2>GET IN TOUCH</h2>
         <p>Interested in discovering the Bentley experience?</p>
@@ -374,13 +375,20 @@ footer span {
 
     <form id="contactForm">
         <input type="text" id="name" placeholder="Your Name" required>
+
         <input type="email" id="email" placeholder="Your Email" required>
+
         <input type="text" id="subject" placeholder="Subject" required>
+
         <textarea id="message" placeholder="Your Message" required></textarea>
-        <button type="submit" class="btn">SEND MESSAGE</button>
+
+        <button type="submit" class="btn" id="sendButton">
+            SEND MESSAGE
+        </button>
     </form>
 
-    <p id="response" style="margin-top:20px;color:#d6b46a;"></p>
+    <p id="response" style="margin-top:20px;color:#d6b46a;" role="status" aria-live="polite"></p>
+
 </section>
 
 <footer>
@@ -389,27 +397,80 @@ footer span {
     <p>© 2026 Concept Website. Not an official Bentley Motors website.</p>
 </footer>
 
+<!-- EMAILJS LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<!-- EMAIL SENDING SCRIPT -->
 <script>
-const form = document.getElementById("contactForm");
 
-form.addEventListener("submit", function(event) {
-    event.preventDefault();
+    // Initialize EmailJS
+    emailjs.init({
+        publicKey: "YOUR_PUBLIC_KEY"
+    });
 
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
+    const form = document.getElementById("contactForm");
+    const response = document.getElementById("response");
+    const sendButton = document.getElementById("sendButton");
 
-    if (!name || !email) {
-        document.getElementById("response").textContent =
-            "Please complete all required fields.";
-        return;
-    }
+    form.addEventListener("submit", function(event) {
 
-    document.getElementById("response").textContent =
-        "Thank you, " + name + "! Your message has been received in this demo.";
+        event.preventDefault();
 
-    form.reset();
-});
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const subject = document.getElementById("subject").value.trim();
+        const message = document.getElementById("message").value.trim();
+
+        if (!name || !email || !subject || !message) {
+            response.textContent = "Please complete all fields.";
+            return;
+        }
+
+        response.textContent = "Sending your message...";
+
+        sendButton.disabled = true;
+        sendButton.textContent = "SENDING...";
+
+        emailjs.send(
+            "YOUR_SERVICE_ID",
+            "YOUR_TEMPLATE_ID",
+            {
+                from_name: name,
+                from_email: email,
+                subject: subject,
+                message: message
+            }
+        )
+
+        .then(function() {
+
+            response.textContent =
+                "Thank you! Your message has been sent successfully.";
+
+            form.reset();
+
+        })
+
+        .catch(function(error) {
+
+            console.error("Email error:", error);
+
+            response.textContent =
+                "Sorry! Message failed to send. Please try again.";
+
+        })
+
+        .finally(function() {
+
+            sendButton.disabled = false;
+            sendButton.textContent = "SEND MESSAGE";
+
+        });
+
+    });
+
 </script>
 
 </body>
 </html>
+
