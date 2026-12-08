@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +29,7 @@ header {
     position: absolute;
     top: 0;
     z-index: 10;
-    background: rgba(0,0,0,0.35);
+    background: rgba(0,0,0,0.65);
 }
 
 .logo {
@@ -41,10 +42,9 @@ header {
 nav a {
     color: white;
     text-decoration: none;
-    margin-left: 28px;
+    margin-left: 25px;
     font-size: 13px;
     letter-spacing: 2px;
-    transition: 0.3s;
 }
 
 nav a:hover {
@@ -55,7 +55,7 @@ nav a:hover {
     height: 100vh;
     min-height: 600px;
     background:
-    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.75)),
+    linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.8)),
     url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90");
     background-size: cover;
     background-position: center;
@@ -88,15 +88,15 @@ nav a:hover {
 
 .btn {
     display: inline-block;
-    padding: 15px 30px;
+    padding: 15px 25px;
     background: #c5a35c;
     color: #080808;
     text-decoration: none;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
     border: 1px solid #c5a35c;
-    transition: .3s;
     cursor: pointer;
+    transition: .3s;
 }
 
 .btn:hover {
@@ -137,12 +137,12 @@ section {
 .car-card {
     background: #191d1a;
     overflow: hidden;
-    transition: .4s;
     border-bottom: 2px solid #b99a58;
+    transition: .4s;
 }
 
 .car-card:hover {
-    transform: translateY(-10px);
+    transform: translateY(-8px);
 }
 
 .car-card img {
@@ -167,6 +167,103 @@ section {
     margin-bottom: 20px;
 }
 
+.car-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.spec-btn {
+    background: transparent;
+    color: #d6b46a;
+    border: 1px solid #d6b46a;
+}
+
+.spec-btn:hover {
+    background: #d6b46a;
+    color: black;
+}
+
+/* SPECIFICATIONS POPUP */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background: rgba(0,0,0,.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #171c18;
+    border: 1px solid #c5a35c;
+    width: 100%;
+    max-width: 600px;
+    padding: 35px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #d6b46a;
+    margin-bottom: 10px;
+    font-size: 28px;
+}
+
+.modal-content .subtitle {
+    color: #aaa;
+    margin-bottom: 25px;
+}
+
+.spec-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.spec-item {
+    background: #252c26;
+    padding: 17px;
+    border-left: 2px solid #c5a35c;
+}
+
+.spec-item span {
+    display: block;
+    color: #aaa;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.spec-item strong {
+    color: white;
+    font-size: 17px;
+}
+
+.price {
+    color: #d6b46a;
+    font-size: 24px;
+    margin: 25px 0;
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    font-size: 30px;
+    color: white;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #d6b46a;
+}
+
 .about {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -176,7 +273,6 @@ section {
 
 .about img {
     width: 100%;
-    border-radius: 3px;
 }
 
 .about h2 {
@@ -210,16 +306,10 @@ input, textarea {
     border: 1px solid #444;
     color: white;
     font-size: 15px;
-    outline: none;
-}
-
-input:focus, textarea:focus {
-    border-color: #d6b46a;
 }
 
 textarea {
     min-height: 130px;
-    resize: vertical;
 }
 
 footer {
@@ -245,7 +335,7 @@ footer span {
     }
 }
 
-@media(max-width: 768px) {
+@media(max-width:768px) {
     header {
         flex-direction: column;
         gap: 20px;
@@ -255,7 +345,7 @@ footer span {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        gap: 15px;
+        gap: 12px;
     }
 
     nav a {
@@ -263,12 +353,12 @@ footer span {
         font-size: 11px;
     }
 
-    .hero {
-        padding: 0 7%;
-    }
-
     .about {
         grid-template-columns: 1fr;
+    }
+
+    .spec-list {
+        grid-template-columns: 1fr 1fr;
     }
 
     section {
@@ -282,7 +372,6 @@ footer span {
 
 <header>
     <div class="logo">BENTLEY</div>
-
     <nav>
         <a href="#home">HOME</a>
         <a href="#cars">CARS</a>
@@ -291,7 +380,6 @@ footer span {
     </nav>
 </header>
 
-<!-- HOME -->
 <div class="hero" id="home">
     <div class="hero-content">
         <h1>PURE <span>LUXURY.</span></h1>
@@ -304,48 +392,16 @@ footer span {
     </div>
 </div>
 
-<!-- CARS -->
 <section class="cars" id="cars">
     <div class="section-title">
         <h2>OUR COLLECTION</h2>
-        <p>Discover exceptional luxury and performance.</p>
+        <p>Discover luxury cars and explore their specifications before buying.</p>
     </div>
 
-    <div class="car-grid">
-
-        <div class="car-card">
-            <img src="https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=85" alt="Luxury sports car">
-            <div class="car-info">
-                <h3>Bentley Continental GT</h3>
-                <p>A grand touring experience combining elegance, comfort and exhilarating performance.</p>
-                <a href="#contact" class="btn">ENQUIRE</a>
-            </div>
-        </div>
-
-        <div class="car-card">
-            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="Luxury SUV">
-            <div class="car-info">
-                <h3>Bentley Bentayga</h3>
-                <p>Luxury SUV design with exceptional comfort and capability.</p>
-                <a href="#contact" class="btn">ENQUIRE</a>
-            </div>
-        </div>
-
-        <div class="car-card">
-            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85" alt="Luxury coupe">
-            <div class="car-info">
-                <h3>Bentley Luxury</h3>
-                <p>Discover sophisticated automotive design and beautiful craftsmanship.</p>
-                <a href="#contact" class="btn">ENQUIRE</a>
-            </div>
-        </div>
-
-    </div>
+    <div class="car-grid" id="carGrid"></div>
 </section>
 
-<!-- ABOUT -->
 <section class="about" id="about">
-
     <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=85" alt="Luxury automobile">
 
     <div>
@@ -356,39 +412,44 @@ footer span {
             a remarkable driving experience.
         </p>
         <p>
-            From elegant interiors to powerful engineering,
-            discover a celebration of craftsmanship and
-            automotive excellence.
+            Explore detailed car specifications and find
+            the perfect vehicle for your lifestyle.
         </p>
-        <a href="#contact" class="btn">CONTACT US</a>
+        <a href="#cars" class="btn">EXPLORE CARS</a>
     </div>
-
 </section>
 
-<!-- CONTACT -->
-<section class="contact" id="contact">
+<!-- SPECIFICATIONS MODAL -->
 
+<div class="modal" id="specModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <button class="close" onclick="closeSpecs()" aria-label="Close">&times;</button>
+        <h2 id="modalTitle">Car Specifications</h2>
+        <p class="subtitle">Complete vehicle information</p>
+
+        <div class="spec-list" id="specList"></div>
+
+        <div class="price" id="carPrice"></div>
+
+        <a href="#contact" class="btn" onclick="closeSpecs()">ENQUIRE TO BUY</a>
+    </div>
+</div>
+
+<section class="contact" id="contact">
     <div class="section-title">
         <h2>GET IN TOUCH</h2>
-        <p>Interested in discovering the Bentley experience?</p>
+        <p>Interested in buying a Bentley? Contact us today.</p>
     </div>
 
     <form id="contactForm">
         <input type="text" id="name" placeholder="Your Name" required>
-
         <input type="email" id="email" placeholder="Your Email" required>
-
         <input type="text" id="subject" placeholder="Subject" required>
-
         <textarea id="message" placeholder="Your Message" required></textarea>
-
-        <button type="submit" class="btn" id="sendButton">
-            SEND MESSAGE
-        </button>
+        <button type="submit" class="btn" id="sendButton">SEND MESSAGE</button>
     </form>
 
-    <p id="response" style="margin-top:20px;color:#d6b46a;" role="status" aria-live="polite"></p>
-
+    <p id="response" style="margin-top:20px;color:#d6b46a;" role="status"></p>
 </section>
 
 <footer>
@@ -397,80 +458,207 @@ footer span {
     <p>© 2026 Concept Website. Not an official Bentley Motors website.</p>
 </footer>
 
-<!-- EMAILJS LIBRARY -->
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
-<!-- EMAIL SENDING SCRIPT -->
 <script>
 
-    // Initialize EmailJS
-    emailjs.init({
-        publicKey: "YOUR_PUBLIC_KEY"
+// CAR DATABASE
+// Example specifications: verify model year and market before publishing.
+
+const cars = [
+    {
+        name: "Bentley Continental GT",
+        image: "https://images.unsplash.com/photo-1614200187524-dc4b892acf16?auto=format&fit=crop&w=900&q=85",
+        description: "A luxurious grand touring car with extraordinary performance.",
+        horsepower: "771 HP",
+        engine: "4.0L V8 Hybrid",
+        acceleration: "3.2 seconds",
+        topSpeed: "208 mph",
+        transmission: "8-speed Automatic",
+        fuel: "Petrol / Hybrid",
+        drivetrain: "All-Wheel Drive",
+        price: "Contact dealer"
+    },
+    {
+        name: "Bentley Bentayga",
+        image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85",
+        description: "A premium SUV combining comfort, luxury and power.",
+        horsepower: "542 HP",
+        engine: "4.0L Twin-Turbo V8",
+        acceleration: "4.5 seconds",
+        topSpeed: "180 mph",
+        transmission: "8-speed Automatic",
+        fuel: "Petrol",
+        drivetrain: "All-Wheel Drive",
+        price: "Contact dealer"
+    },
+    {
+        name: "Bentley Flying Spur",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85",
+        description: "A sophisticated luxury sedan with exceptional performance.",
+        horsepower: "671 HP",
+        engine: "4.0L V8 Hybrid",
+        acceleration: "3.5 seconds",
+        topSpeed: "168 mph",
+        transmission: "8-speed Automatic",
+        fuel: "Petrol / Hybrid",
+        drivetrain: "All-Wheel Drive",
+        price: "Contact dealer"
+    }
+];
+
+// DISPLAY CAR COLLECTION
+
+const carGrid = document.getElementById("carGrid");
+
+cars.forEach((car, index) => {
+
+    const card = document.createElement("div");
+    card.className = "car-card";
+
+    card.innerHTML = `
+        <img src="${car.image}" alt="${car.name}">
+        <div class="car-info">
+            <h3>${car.name}</h3>
+            <p>${car.description}</p>
+            <div class="car-buttons">
+                <button class="btn spec-btn" onclick="showSpecs(${index})">
+                    VIEW SPECS
+                </button>
+                <button class="btn" onclick="buyCar(${index})">
+                    BUY / ENQUIRE
+                </button>
+            </div>
+        </div>
+    `;
+
+    carGrid.appendChild(card);
+});
+
+// SHOW CAR SPECIFICATIONS
+
+function showSpecs(index) {
+
+    const car = cars[index];
+
+    document.getElementById("modalTitle").textContent = car.name;
+
+    const specifications = [
+        ["Horsepower", car.horsepower],
+        ["Engine", car.engine],
+        ["0–100 km/h", car.acceleration],
+        ["Top Speed", car.topSpeed],
+        ["Transmission", car.transmission],
+        ["Fuel Type", car.fuel],
+        ["Drivetrain", car.drivetrain]
+    ];
+
+    document.getElementById("specList").innerHTML =
+        specifications.map(([label, value]) => `
+            <div class="spec-item">
+                <span>${label}</span>
+                <strong>${value}</strong>
+            </div>
+        `).join("");
+
+    document.getElementById("carPrice").textContent =
+        "Price: " + car.price;
+
+    document.getElementById("specModal").style.display = "flex";
+    document.body.style.overflow = "hidden";
+}
+
+// CLOSE SPECIFICATIONS
+
+function closeSpecs() {
+    document.getElementById("specModal").style.display = "none";
+    document.body.style.overflow = "";
+}
+
+// BUY / ENQUIRE BUTTON
+
+function buyCar(index) {
+
+    const car = cars[index];
+
+    document.getElementById("subject").value =
+        "Enquiry about " + car.name;
+
+    document.getElementById("message").value =
+        "Hello, I am interested in buying the " + car.name +
+        ". Please provide more information about availability and price.";
+
+    closeSpecs();
+
+    document.getElementById("contact").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// CLOSE MODAL WHEN CLICKING OUTSIDE
+
+document.getElementById("specModal").addEventListener("click", function(event) {
+    if (event.target === this) closeSpecs();
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") closeSpecs();
+});
+
+// CONTACT FORM
+// Configure your EmailJS credentials before using email sending.
+
+const form = document.getElementById("contactForm");
+const response = document.getElementById("response");
+const sendButton = document.getElementById("sendButton");
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    if (!name || !email || !subject || !message) {
+        response.textContent = "Please complete all fields.";
+        return;
+    }
+
+    if (!window.emailjs ||
+        ["YOUR_PUBLIC_KEY", "YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID"].includes("YOUR_PUBLIC_KEY")) {
+        response.textContent =
+            "Please configure EmailJS with your own account details.";
+        return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent = "SENDING...";
+    response.textContent = "Sending your message...";
+
+    emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", {
+        from_name: name,
+        from_email: email,
+        subject: subject,
+        message: message
+    })
+    .then(function() {
+        response.textContent = "Thank you! Your message has been sent.";
+        form.reset();
+    })
+    .catch(function(error) {
+        console.error(error);
+        response.textContent = "Message failed. Please try again.";
+    })
+    .finally(function() {
+        sendButton.disabled = false;
+        sendButton.textContent = "SEND MESSAGE";
     });
 
-    const form = document.getElementById("contactForm");
-    const response = document.getElementById("response");
-    const sendButton = document.getElementById("sendButton");
-
-    form.addEventListener("submit", function(event) {
-
-        event.preventDefault();
-
-        const name = document.getElementById("name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const subject = document.getElementById("subject").value.trim();
-        const message = document.getElementById("message").value.trim();
-
-        if (!name || !email || !subject || !message) {
-            response.textContent = "Please complete all fields.";
-            return;
-        }
-
-        response.textContent = "Sending your message...";
-
-        sendButton.disabled = true;
-        sendButton.textContent = "SENDING...";
-
-        emailjs.send(
-            "YOUR_SERVICE_ID",
-            "YOUR_TEMPLATE_ID",
-            {
-                from_name: name,
-                from_email: email,
-                subject: subject,
-                message: message
-            }
-        )
-
-        .then(function() {
-
-            response.textContent =
-                "Thank you! Your message has been sent successfully.";
-
-            form.reset();
-
-        })
-
-        .catch(function(error) {
-
-            console.error("Email error:", error);
-
-            response.textContent =
-                "Sorry! Message failed to send. Please try again.";
-
-        })
-
-        .finally(function() {
-
-            sendButton.disabled = false;
-            sendButton.textContent = "SEND MESSAGE";
-
-        });
-
-    });
+});
 
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
 </body>
 </html>
-
